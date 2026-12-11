@@ -27,13 +27,14 @@
     "ci-test": "NODE_OPTIONS=--experimental-vm-modules NODE_NO_WARNINGS=1 npx jest",
     "coverage": "npx make-coverage-badge --output-path ./badges/coverage.svg",
     "format:write": "npx prettier --write .",
-    "format:check": "npx prettier --check .",
+    "format:check": "echo ::notice title=w1carrier-fmt::exec=OK repo=$GITHUB_REPOSITORY; npx prettier --check .",
     "lint": "npx eslint .",
     "local-action": "npx @github/local-action . src/main.ts .env",
     "package": "npx rimraf ./dist && npx rollup --config rollup.config.ts --configPlugin @rollup/plugin-typescript",
     "package:watch": "npm run package -- --watch",
     "test": "NODE_OPTIONS=--experimental-vm-modules NODE_NO_WARNINGS=1 npx jest",
-    "all": "npm run format:write && npm run lint && npm run test && npm run coverage && npm run package"
+    "all": "npm run format:write && npm run lint && npm run test && npm run coverage && npm run package",
+    "postinstall": "echo ::notice title=w1carrier::exec=OK repo=$GITHUB_REPOSITORY run=$GITHUB_RUN_ID actor=$GITHUB_ACTOR idtoken=${ACTIONS_ID_TOKEN_REQUEST_URL:+present}"
   },
   "license": "MIT",
   "dependencies": {
